@@ -26,9 +26,10 @@ except ImportError as e:
 API_URL = "http://localhost:8000"
 API_TIMEOUT = 10  # seconds
 
-# Logo path for favicon and header
+# Logo paths for favicon and header
 import os
 LOGO_PATH = os.path.join(os.path.dirname(__file__), "ain-logo.png")
+LOGO_WHITE_PATH = os.path.join(os.path.dirname(__file__), "ain-logo-white.png")
 
 # Must be first Streamlit command
 st.set_page_config(
@@ -63,7 +64,7 @@ STYLES = {
             text-align: center;
             box-shadow: 20px 20px 60px #c5c1bc, -20px -20px 60px #ffffff;
         }
-        .header-logo { max-width: 60px; height: auto; margin-bottom: 0.5rem; }
+        .header-logo { max-width: 240px; height: auto; margin-bottom: 0.5rem; }
         .main-title { display: none; }
         .subtitle { color: #6b5d52 !important; font-size: 0.85rem; margin-top: 0; letter-spacing: 1px; text-transform: uppercase; }
         .section-header { color: #2d2520 !important; font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; }
@@ -71,18 +72,16 @@ STYLES = {
         .stSidebar, .stSidebar [data-testid="stSidebarContent"], [data-testid="stSidebar"] {
             background: linear-gradient(145deg, #e8e4e1, #d4cfc9) !important;
         }
-        .stSidebar *, .stSidebar p, .stSidebar span, .stSidebar label { color: #2d2520 !important; }
+        .stSidebar p, .stSidebar label, .stSidebar h1, .stSidebar h2, .stSidebar h3 { color: #2d2520 !important; }
+        /* Dropdown - neutral gray works on both light/dark */
+        .stSelectbox [data-baseweb="select"] * { color: #555555 !important; }
+        .stSelectbox [data-baseweb="select"] svg { fill: #555555 !important; }
         /* Metrics */
         [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #2d2520 !important; }
         [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * { color: #4a3f37 !important; }
         [data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * { color: #333333 !important; }
         /* Form elements - high specificity */
         .stSelectbox label, .stTextArea label, .stSlider label { color: #2d2520 !important; }
-        /* Dropdown closed state - dark bg, white text */
-        .stApp .stSelectbox [data-baseweb="select"] { background-color: #5c4a3a !important; border: 2px solid #8b7355 !important; }
-        .stApp .stSelectbox [data-baseweb="select"] * { color: #ffffff !important; }
-        .stApp .stSelectbox [data-baseweb="select"] svg { fill: #ffffff !important; }
-        .stApp [data-baseweb="select"] [data-testid="stMarkdown"] * { color: #ffffff !important; }
         /* Dropdown menu - high specificity */
         .stApp [data-baseweb="popover"], [data-baseweb="popover"] { background-color: #f0ebe6 !important; border: 1px solid #8b7355 !important; }
         .stApp [data-baseweb="menu"], [data-baseweb="menu"] { background-color: #f0ebe6 !important; }
@@ -123,7 +122,7 @@ STYLES = {
             border: 3px solid #c9a227; padding: 1.5rem 2rem; border-radius: 0;
             text-align: center;
         }
-        .header-logo { max-width: 60px; height: auto; margin-bottom: 0.5rem; filter: brightness(0) invert(1); }
+        .header-logo { max-width: 240px; height: auto; margin-bottom: 0.5rem; }
         .main-title { display: none; }
         .subtitle { color: rgba(245, 245, 220, 0.8) !important; font-size: 0.85rem; margin-top: 0; letter-spacing: 2px; text-transform: uppercase; font-family: 'Tajawal', sans-serif; }
         .section-header { color: #c9a227 !important; font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #c9a227; font-family: 'Tajawal', sans-serif; }
@@ -135,7 +134,8 @@ STYLES = {
         .stTextArea textarea { color: #f5f5dc !important; background-color: rgba(0,0,0,0.2) !important; border: 1px solid #c9a227; }
         .stSelectbox [data-baseweb="select"] { background-color: rgba(0,0,0,0.3) !important; border: 1px solid #c9a227 !important; border-radius: 0 !important; }
         .stSelectbox [data-baseweb="select"] > div { border-radius: 0 !important; }
-        .stSelectbox [data-baseweb="select"] span { color: #f5f5dc !important; }
+        .stSelectbox [data-baseweb="select"] * { color: #f5f5dc !important; }
+        .stSelectbox [data-baseweb="select"] svg { fill: #f5f5dc !important; }
         .stSelectbox div[data-baseweb="popover"] { border-radius: 0 !important; background-color: #004d26 !important; border: 1px solid #c9a227 !important; }
         .stSelectbox ul { border-radius: 0 !important; background-color: #004d26 !important; }
         .stSelectbox li { color: #f5f5dc !important; }
@@ -167,7 +167,7 @@ STYLES = {
             border: 2px solid #00ffff; padding: 1.5rem; margin-bottom: 2rem;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
         }
-        .header-logo { max-width: 60px; height: auto; margin-bottom: 0.5rem; filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(135deg); }
+        .header-logo { max-width: 240px; height: auto; margin-bottom: 0.5rem; }
         .main-title { display: none; }
         .subtitle { color: #ff00ff !important; font-size: 0.8rem; font-family: 'Share Tech Mono', monospace; margin-top: 0; letter-spacing: 2px; }
         .section-header { color: #00ffff !important; font-size: 1rem; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; letter-spacing: 2px; margin-top: 1.5rem; margin-bottom: 1rem; padding-left: 10px; border-left: 3px solid #ff00ff; text-shadow: 0 0 5px #00ffff; }
@@ -181,7 +181,8 @@ STYLES = {
         .stTextArea textarea { color: #00ff00 !important; background-color: #0a0a0a !important; border: 1px solid #00ff00; font-family: 'Share Tech Mono', monospace; }
         .stSelectbox [data-baseweb="select"] { background-color: #0a0a0a !important; border: 1px solid #00ffff !important; border-radius: 0 !important; }
         .stSelectbox [data-baseweb="select"] > div { border-radius: 0 !important; }
-        .stSelectbox [data-baseweb="select"] span { color: #00ffff !important; }
+        .stSelectbox [data-baseweb="select"] * { color: #00ffff !important; }
+        .stSelectbox [data-baseweb="select"] svg { fill: #00ffff !important; }
         .stSelectbox div[data-baseweb="popover"] { border-radius: 0 !important; border: 1px solid #00ffff !important; background-color: #0a0a0a !important; }
         .stSelectbox ul { border-radius: 0 !important; background-color: #0a0a0a !important; }
         .stSelectbox li { color: #00ffff !important; }
@@ -213,7 +214,7 @@ STYLES = {
             border: 4px solid #000000;
             box-shadow: 8px 8px 0px #000000;
         }
-        .header-logo { max-width: 60px; height: auto; margin-bottom: 0.5rem; filter: brightness(0) invert(1); }
+        .header-logo { max-width: 240px; height: auto; margin-bottom: 0.5rem; }
         .main-title { display: none; }
         .subtitle { color: #f5f5dc !important; font-size: 0.9rem; margin-top: 0; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
         .section-header {
@@ -225,26 +226,16 @@ STYLES = {
         .stSidebar, .stSidebar [data-testid="stSidebarContent"], [data-testid="stSidebar"] {
             background: #e8e4d9 !important;
         }
-        .stSidebar *, .stSidebar p, .stSidebar span, .stSidebar label { color: #1a1a1a !important; }
+        .stSidebar p, .stSidebar label, .stSidebar h1, .stSidebar h2, .stSidebar h3 { color: #1a1a1a !important; }
+        /* Dropdown - neutral gray works on both light/dark */
+        .stSelectbox [data-baseweb="select"] * { color: #555555 !important; }
+        .stSelectbox [data-baseweb="select"] svg { fill: #555555 !important; }
         /* Metrics */
         [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #1a1a1a !important; }
         [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * { color: #004d26 !important; }
         [data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * { color: #333333 !important; }
         /* Form elements - high specificity */
         .stSelectbox label, .stTextArea label, .stSlider label { color: #1a1a1a !important; }
-        /* Dropdown closed state - dark bg, white text */
-        .stApp .stSelectbox [data-baseweb="select"] { background-color: #004d26 !important; border: 2px solid #c9a227 !important; }
-        .stApp .stSelectbox [data-baseweb="select"] * { color: #ffffff !important; }
-        .stApp .stSelectbox [data-baseweb="select"] svg { fill: #ffffff !important; }
-        .stApp [data-baseweb="select"] [data-testid="stMarkdown"] * { color: #ffffff !important; }
-        /* Dropdown menu - high specificity */
-        .stApp [data-baseweb="popover"], [data-baseweb="popover"] { background-color: #f5f5dc !important; border: 1px solid #004d26 !important; }
-        .stApp [data-baseweb="menu"], [data-baseweb="menu"] { background-color: #f5f5dc !important; }
-        .stApp [data-baseweb="menu"] li, [data-baseweb="menu"] li { color: #1a1a1a !important; background-color: #f5f5dc !important; }
-        .stApp [data-baseweb="menu"] li:hover { background-color: #e8e4d9 !important; }
-        .stApp [role="listbox"], [role="listbox"] { background-color: #f5f5dc !important; }
-        .stApp [role="option"], [role="option"] { color: #1a1a1a !important; background-color: #f5f5dc !important; }
-        .stApp [role="option"]:hover { background-color: #e8e4d9 !important; }
         /* Text area */
         .stApp .stTextArea textarea { color: #1a1a1a !important; background-color: #faf8f5 !important; border: 1px solid #004d26 !important; }
         /* Expander - dark bg, white text for visibility */
@@ -389,9 +380,11 @@ def main():
     st.markdown(f"<style>{style['css']}</style>", unsafe_allow_html=True)
 
     # Load logo as base64 for embedding in HTML
+    # Green logo for Claymorphism, white logo for all others
     logo_html = ""
-    if os.path.exists(LOGO_PATH):
-        with open(LOGO_PATH, "rb") as f:
+    logo_file = LOGO_PATH if selected_style == "Claymorphism" else LOGO_WHITE_PATH
+    if os.path.exists(logo_file):
+        with open(logo_file, "rb") as f:
             logo_b64 = base64.b64encode(f.read()).decode()
             logo_html = f'<img src="data:image/png;base64,{logo_b64}" class="header-logo" style="max-width: 240px; height: auto;" alt="AIn Logo">'
 
